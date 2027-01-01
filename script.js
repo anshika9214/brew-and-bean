@@ -13,7 +13,7 @@
   // ==========================================================================
   const CONTACT_EMAIL = "hello@brewandbean.in";
   const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-  const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+  const WEB3FORMS_ACCESS_KEY = "3c07f89c-2845-4fe3-a933-c4173ef740a5";
 
   const MENU_ITEMS = [
     // Coffee
