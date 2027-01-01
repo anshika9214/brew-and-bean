@@ -26,7 +26,7 @@
       image: "images/menu-honey-oat-latte.jpg",
       shortDesc: "House espresso steamed with creamy oat milk, local wildflower honey, and a hint of cinnamon.",
       fullDesc:
-        "Our signature morning cup pairs a rich double shot of medium-roast house espresso with velvety barista oat milk, lightly sweetened with raw Oregon wildflower honey and dusted with Ceylon cinnamon.",
+        "Our signature morning cup pairs a rich double shot of medium-roast house espresso with velvety barista oat milk, lightly sweetened with raw local wildflower honey and dusted with Ceylon cinnamon.",
       tags: ["Vegetarian", "Dairy-Free"],
       notes: "Toasted almond, floral honey, warm spice",
       allergens: "Oats (gluten-friendly oat milk available)",
@@ -179,7 +179,7 @@
     {
       src: "images/about-interior.jpg",
       alt: "Sunlit interior of Brew & Bean café with light oak tables, plants, and morning window light",
-      caption: "Our sunlit morning seating room on Maplewood Avenue"
+      caption: "Our sunlit morning seating room on Alkapuri Main Road"
     },
     {
       src: "images/about-roasting.jpg",
@@ -189,7 +189,7 @@
     {
       src: "images/hero-cafe.jpg",
       alt: "Warm sunlit espresso bar counter at Brew & Bean café in the morning",
-      caption: "Warm mornings behind our Maplewood espresso bar"
+      caption: "Warm mornings behind our Alkapuri espresso bar"
     }
   ];
 
