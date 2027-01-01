@@ -6,6 +6,15 @@
 (() => {
   "use strict";
 
+  // ==========================================================================
+  // Web3Forms Contact Form Configuration
+  // Request a free Access Key for hello@brewandbean.in at https://web3forms.com/#start
+  // and paste it below to activate live email delivery.
+  // ==========================================================================
+  const CONTACT_EMAIL = "hello@brewandbean.in";
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
   const MENU_ITEMS = [
     // Coffee
     {
@@ -209,6 +218,11 @@
   const galleryTriggers = document.querySelectorAll(".gallery-trigger");
 
   const contactForm = document.getElementById("contact-form");
+  const web3formsKeyInput = document.getElementById("web3forms-key");
+  const botcheckInput = document.getElementById("botcheck");
+  const formAlert = document.getElementById("form-alert");
+  const submitBtn = document.getElementById("submit-btn");
+  const submitBtnLabel = submitBtn ? submitBtn.querySelector(".btn-label") : null;
   const nameInput = document.getElementById("contact-name");
   const emailInput = document.getElementById("contact-email");
   const messageInput = document.getElementById("contact-message");
@@ -677,6 +691,36 @@
     return true;
   }
 
+  function showFormAlert(message, includeMailto = true) {
+    if (!formAlert) return;
+    formAlert.textContent = "";
+    formAlert.append(document.createTextNode(message));
+    if (includeMailto) {
+      formAlert.append(document.createTextNode(" You can also email us directly at "));
+      const link = document.createElement("a");
+      link.href = `mailto:${CONTACT_EMAIL}`;
+      link.textContent = CONTACT_EMAIL;
+      formAlert.append(link);
+      formAlert.append(document.createTextNode("."));
+    }
+    formAlert.hidden = false;
+  }
+
+  function hideFormAlert() {
+    if (!formAlert) return;
+    formAlert.hidden = true;
+    formAlert.textContent = "";
+  }
+
+  function isAccessKeyConfigured() {
+    const key = WEB3FORMS_ACCESS_KEY.trim();
+    return key.length > 0 && key !== "YOUR_WEB3FORMS_ACCESS_KEY";
+  }
+
+  if (web3formsKeyInput && isAccessKeyConfigured()) {
+    web3formsKeyInput.value = WEB3FORMS_ACCESS_KEY.trim();
+  }
+
   if (contactForm) {
     nameInput.addEventListener("blur", () => {
       if (hasAttemptedSubmit || nameInput.value.trim().length > 0) validateName();
@@ -690,17 +734,26 @@
 
     nameInput.addEventListener("input", () => {
       if (nameInput.classList.contains("is-invalid")) validateName();
+      if (formAlert && !formAlert.hidden) hideFormAlert();
     });
     emailInput.addEventListener("input", () => {
       if (emailInput.classList.contains("is-invalid")) validateEmail();
+      if (formAlert && !formAlert.hidden) hideFormAlert();
     });
     messageInput.addEventListener("input", () => {
       if (messageInput.classList.contains("is-invalid")) validateMessage();
+      if (formAlert && !formAlert.hidden) hideFormAlert();
     });
 
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       hasAttemptedSubmit = true;
+      hideFormAlert();
+
+      // Silently ignore spam bots that fill the hidden honeypot checkbox
+      if (botcheckInput && botcheckInput.checked) {
+        return;
+      }
 
       const validName = validateName();
       const validEmail = validateEmail();
@@ -712,19 +765,71 @@
         return;
       }
 
+      if (!isAccessKeyConfigured()) {
+        showFormAlert(
+          "Online form delivery is not yet active (missing Web3Forms Access Key in script.js)."
+        );
+        showToast("Form not connected yet — add your Web3Forms key");
+        return;
+      }
+
       const senderName = nameInput.value.trim();
       const senderEmail = emailInput.value.trim();
+      const senderMessage = messageInput.value.trim();
 
-      contactForm.hidden = true;
-      formSuccess.hidden = false;
-      successText.textContent = `Thanks, ${senderName}! Your message has been received and we'll reply to ${senderEmail} within one business day.`;
-      showToast("Message sent to Brew & Bean");
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtnLabel) submitBtnLabel.textContent = "Sending...";
+
+      try {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY.trim(),
+            subject: "New Enquiry — Brew & Bean Café",
+            from_name: "Brew & Bean Website",
+            name: senderName,
+            email: senderEmail,
+            replyto: senderEmail,
+            message: senderMessage,
+            botcheck: ""
+          })
+        });
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (response.ok && data.success) {
+          contactForm.hidden = true;
+          formSuccess.hidden = false;
+          successText.textContent = `Thanks, ${senderName}! Your message was sent to ${CONTACT_EMAIL}. We'll reply to ${senderEmail} within one business day.`;
+          showToast("Message sent to Brew & Bean");
+        } else {
+          const reason = data.message || "We could not send your message right now.";
+          showFormAlert(reason);
+          showToast("Message failed to send");
+        }
+      } catch {
+        showFormAlert("Network error — we could not send your message right now.");
+        showToast("Network error while sending");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtnLabel) submitBtnLabel.textContent = "Send Message";
+      }
     });
   }
 
   if (sendAnotherBtn) {
     sendAnotherBtn.addEventListener("click", () => {
       hasAttemptedSubmit = false;
+      hideFormAlert();
       contactForm.reset();
       clearFieldError(nameInput, nameError);
       clearFieldError(emailInput, emailError);

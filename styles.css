@@ -1436,6 +1436,45 @@ a.info-value:hover {
   color: var(--ink-soft);
 }
 
+/* Honeypot field (hidden from human visitors & assistive tech) */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Form error / config alert banner */
+.form-alert {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--error-bg);
+  border: 1.5px solid #e6b8b8;
+  border-radius: var(--radius-sm);
+  color: var(--error);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.form-alert[hidden] {
+  display: none;
+}
+
+.form-alert a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 /* Success Panel */
 .form-success {
   display: flex;

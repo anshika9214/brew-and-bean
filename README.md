@@ -30,7 +30,22 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
+## Connect the Contact Form (Web3Forms)
+
+The contact form is wired to [Web3Forms](https://web3forms.com/) and configured to display `hello@brewandbean.in` as the café contact email.
+
+1. Visit <https://web3forms.com/#start>, enter `hello@brewandbean.in`, and request a free Access Key.
+2. Open the email sent to `hello@brewandbean.in` and copy your Access Key.
+3. Open `script.js` and replace `"YOUR_WEB3FORMS_ACCESS_KEY"` on the line below with your real key:
+
+```js
+const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+```
+
+4. Commit and push the change so GitHub Pages redeploys.
+5. Submit a test enquiry on the live site and confirm it arrives in `hello@brewandbean.in`.
+
 ## Before Publishing Live
 
-- Replace the sample phone number, email address, street address, and hours in `index.html`.
-- Connect the contact form handler in `script.js` to your preferred backend or form service (e.g., Formspree, EmailJS, or a custom API).
+- Replace the remaining sample phone number, street address, and hours in `index.html` if needed.
+- Confirm your Web3Forms Access Key is saved in `script.js` (until configured, the form shows an honest warning notice instead of a fake success message).

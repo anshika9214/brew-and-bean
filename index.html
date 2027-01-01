@@ -388,10 +388,10 @@
               </div>
               <div class="info-body">
                 <span class="info-label">Email</span>
-                <a href="mailto:hello@brewandbean.cafe" class="info-value">hello@brewandbean.cafe</a>
+                <a href="mailto:hello@brewandbean.in" class="info-value">hello@brewandbean.in</a>
                 <span class="info-note">We reply within one business day</span>
               </div>
-              <button type="button" class="copy-btn" data-copy="hello@brewandbean.cafe" data-label="Email address" aria-label="Copy email address">Copy</button>
+              <button type="button" class="copy-btn" data-copy="hello@brewandbean.in" data-label="Email address" aria-label="Copy email address">Copy</button>
             </div>
 
             <div class="info-card">
@@ -460,7 +460,13 @@
               <p class="form-subtitle">Fill out the form and our team will get back to you soon.</p>
             </div>
 
-            <form id="contact-form" novalidate>
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+              <!-- Web3Forms fields (access_key is populated from WEB3FORMS_ACCESS_KEY in script.js) -->
+              <input type="hidden" name="access_key" id="web3forms-key" value="">
+              <input type="hidden" name="subject" value="New Enquiry — Brew &amp; Bean Café">
+              <input type="hidden" name="from_name" value="Brew &amp; Bean Website">
+              <input type="checkbox" name="botcheck" id="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
               <div class="form-group">
                 <label for="contact-name" class="form-label">Name <span class="required" aria-hidden="true">*</span></label>
                 <input
@@ -504,6 +510,8 @@
                 ></textarea>
                 <p class="field-error" id="message-error" role="alert"></p>
               </div>
+
+              <div class="form-alert" id="form-alert" role="alert" hidden></div>
 
               <button type="submit" class="btn btn-accent btn-lg btn-block" id="submit-btn">
                 <span class="btn-label">Send Message</span>
@@ -567,7 +575,7 @@
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/>
               </svg>
             </a>
-            <a href="mailto:hello@brewandbean.cafe" aria-label="Email Brew &amp; Bean" class="social-link">
+            <a href="mailto:hello@brewandbean.in" aria-label="Email Brew &amp; Bean" class="social-link">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2"/>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -601,7 +609,7 @@
             <li>248 Maplewood Avenue</li>
             <li>Portland, OR 97205</li>
             <li><a href="tel:+15552348910">+1 (555) 234-8910</a></li>
-            <li><a href="mailto:hello@brewandbean.cafe">hello@brewandbean.cafe</a></li>
+            <li><a href="mailto:hello@brewandbean.in">hello@brewandbean.in</a></li>
           </ul>
         </div>
       </div>
